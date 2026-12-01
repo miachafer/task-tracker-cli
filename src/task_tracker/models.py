@@ -9,7 +9,19 @@ class Task:
         self.updated_at = datetime.datetime.now()
 
     def __str__(self):
-        return "ID: {}\nTask: {}\nStatus: {}\nCreated at: {}".format(self.id, self.description, self.status, self.created_at)
+        return "ID: {}\nTask: {}\nStatus: {}\nCreated at: {}\nUpdated at: {}\n".format(self.id, self.description, self.status, self.created_at, self.updated_at)
+
+    def update_description(self, new_description):
+        self.description = new_description
+        self.updated_at = datetime.datetime.now()
+
+    def update_status(self, new_status):
+        self.status = new_status
+        self.updated_at = datetime.datetime.now()
+
+    def convert_to_json(self):
+        # TODO implement conversion to json
+        pass
 
 
 class Tracker:
@@ -24,23 +36,37 @@ class Tracker:
         self.tasks.append(task)
 
     def display(self, id):
-        # show a specific task
-        pass
+        for task in self.tasks:
+            if task.id == id:
+                return task
+        return 'Task with ID {} not found'.format(id) # TODO improve by implementing exception handling
 
-    def update(self, id, new_description):
-        pass
+    def update_description(self, id, new_description):
+        for task in self.tasks: # TODO this consultating by id is repetitive
+            if task.id == id:
+                task.update_description(new_description)
+                return 'Task with ID {} updated: {}'.format(id, new_description)
+        return 'Task with ID {} not found'.format(id)
 
     def update_status(self, id, status):
-        pass
+        for task in self.tasks:
+            if task.id == id:
+                task.update_status(status)
+                return 'Task with ID {} new status: {}'.format(id, status)
+        return 'Task with ID {} not found'.format(id)
 
     def delete(self, id):
-        pass
+        for task in self.tasks:
+            if task.id == id:
+                self.tasks.remove(task)
+                return 'Task with ID {} removed'.format(id)
+        return 'Task with ID {} not found'.format(id)
 
     def list(self):
         if len(self.tasks) == 0:
-            print('You have no tasks.')
+            return 'You have no tasks.'
         for task in self.tasks:
-            print(task)
+            print(task) # TODO improve this
 
     def filter(self, filter):
         pass
