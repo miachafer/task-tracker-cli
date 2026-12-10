@@ -1,5 +1,6 @@
 from task_tracker.models import Task, Tracker
 from task_tracker.storage import load_tasks, save_tasks_to_file
+import argparse
 
 # Handles user interation and manages in-memory data
 
@@ -14,14 +15,34 @@ def main():
     if len(data) > 0:
         tracker.from_dicts(data)
 
-    print(delete_task(tracker, 1))
+    parser = create_parser()
+    args = parser.parse_args()
+
+    if args.command == 'list':
+        list_tasks(tracker)
+
+    if args.command == 'add':
+        print(create_task(tracker, args.description))
+
+    if args.command == 'delete':
+        print(delete_task(tracker, args.id))
+
+    if args.command == 'update':
+        print(update_task_description(tracker, args.id, args.description))
+
+    if args.command == 'mark-in-progress':
+        print(update_task_status(tracker, args.id, 'in progress'))
+
+    if args.command == 'mark-done':
+        print(update_task_status(tracker, args.id, 'done'))
+
 
 def list_tasks(tracker):
     tasks = tracker.list()
     if len(tasks) == 0:
-         return 'You have no tasks'
+        print('You have no tasks')
     for task in tasks:
-         print(task)
+        print(task)
 
 def create_task(tracker, task_description):
     task = tracker.add_task(task_description)
@@ -56,3 +77,41 @@ def filter_tasks_by_status(tracker, filter):
     print('\n')
     for task in result:
         print(task)
+
+def create_parser():
+    parser = argparse.ArgumentParser(prog='Task Tracker CLI')
+    
+    subparsers = parser.add_subparsers(dest='command', required=True)
+
+    # list
+    list_parser = subparsers.add_parser('list', help='List all tasks')
+
+    # filter
+    
+    
+    # add
+    add_parser = subparsers.add_parser('add', help='Add a new task')
+    add_parser.add_argument('description', help='Description of the task')
+
+    # update
+    update_description_parser = subparsers.add_parser('update', help='Update description of a task')
+    update_description_parser.add_argument('id', type=int, help='Task ID')
+    update_description_parser.add_argument('description', help='Description of the task')
+
+    # update status: in progress
+    in_progress_parser = subparsers.add_parser('mark-in-progress', help='Update status to -in progress-')
+    in_progress_parser.add_argument('id', type=int, help='Task ID')
+
+    # update status: to do
+    done_parser = subparsers.add_parser('mark-done', help='Update status to -done-')
+    done_parser.add_argument('id', type=int, help='Task ID')
+
+    # delete
+    delete_parser = subparsers.add_parser('delete', help='Delete a task')
+    delete_parser.add_argument('id', type=int, help='Task ID')
+
+    return parser
+
+    
+    
+        
