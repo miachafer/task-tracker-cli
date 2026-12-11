@@ -19,7 +19,10 @@ def main():
     args = parser.parse_args()
 
     if args.command == 'list':
-        list_tasks(tracker)
+        if args.status == None:
+            list_tasks(tracker)
+        else:
+            filter_tasks_by_status(tracker, args.status)
 
     if args.command == 'add':
         print(create_task(tracker, args.description))
@@ -31,7 +34,7 @@ def main():
         print(update_task_description(tracker, args.id, args.description))
 
     if args.command == 'mark-in-progress':
-        print(update_task_status(tracker, args.id, 'in progress'))
+        print(update_task_status(tracker, args.id, 'in-progress'))
 
     if args.command == 'mark-done':
         print(update_task_status(tracker, args.id, 'done'))
@@ -87,8 +90,14 @@ def create_parser():
     list_parser = subparsers.add_parser('list', help='List all tasks')
 
     # filter
-    
-    
+    list_parser.add_argument(
+        'status',
+        choices=['todo', 'in-progress', 'done'],
+        nargs='?', # this makes this argument optional
+        default=None,
+        help='Filter tasks by status'
+    )
+
     # add
     add_parser = subparsers.add_parser('add', help='Add a new task')
     add_parser.add_argument('description', help='Description of the task')
