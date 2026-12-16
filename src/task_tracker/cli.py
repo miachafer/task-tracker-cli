@@ -23,21 +23,16 @@ def main():
             list_tasks(tracker)
         else:
             filter_tasks_by_status(tracker, args.status)
-
-    if args.command == 'add':
-        print(create_task(tracker, args.description))
-
-    if args.command == 'delete':
-        print(delete_task(tracker, args.id))
-
-    if args.command == 'update':
-        print(update_task_description(tracker, args.id, args.description))
-
-    if args.command == 'mark-in-progress':
-        print(update_task_status(tracker, args.id, 'in-progress'))
-
-    if args.command == 'mark-done':
-        print(update_task_status(tracker, args.id, 'done'))
+    elif args.command == 'add':
+        create_task(tracker, args.description)
+    elif args.command == 'delete':
+        delete_task(tracker, args.id)
+    elif args.command == 'update':
+        update_task_description(tracker, args.id, args.description)
+    elif args.command == 'mark-in-progress':
+        update_task_status(tracker, args.id, 'in-progress')
+    elif args.command == 'mark-done':
+        update_task_status(tracker, args.id, 'done')
 
 
 def list_tasks(tracker):
@@ -50,34 +45,34 @@ def list_tasks(tracker):
 def create_task(tracker, task_description):
     task = tracker.add_task(task_description)
     save_tasks_to_file(tracker.to_dicts())
-    return 'Task added successfully (ID: {})'.format(task.id)  
+    print('Task added successfully (ID: {})'.format(task.id))  
 
 def update_task_description(tracker, id, new_description):
     task = tracker.update_description(id, new_description)
     if task is not None:
         save_tasks_to_file(tracker.to_dicts())
-        return 'Task updated' # TODO improve this message
-    return 'Task with ID: {} not found'.format(id)
+        print('Task updated')
+    print('Task with ID: {} not found'.format(id))
 
 def update_task_status(tracker, id, new_status):
     task = tracker.update_status(id, new_status)
     if task is not None:
         save_tasks_to_file(tracker.to_dicts())
-        return 'Task updated'
-    return 'Task with ID: {} not found'.format(id)
+        print('Task updated')
+    print('Task with ID: {} not found'.format(id))
     
 def delete_task(tracker, id):
     task_id = tracker.delete(id)
     if task_id is not None:
         save_tasks_to_file(tracker.to_dicts())
-        return 'Task deleted'
-    return 'Task with ID: {} not found'.format(id)
+        print('Task deleted')
+    else:
+        print('Task with ID: {} not found'.format(id))
 
 def filter_tasks_by_status(tracker, filter):
     result = tracker.filter(filter)
     if len(result) == 0:
-        return 'No tasks with status {} found'.format(filter)
-    print('\n')
+        print('No tasks with status {} found'.format(filter))
     for task in result:
         print(task)
 

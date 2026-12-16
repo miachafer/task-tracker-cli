@@ -52,12 +52,6 @@ class Tracker:
     def add_from_data(self, task):
         self.tasks.append(task)
 
-    def display(self, id):
-        for task in self.tasks:
-            if task.id == id:
-                return task
-        return 'Task with ID {} not found'.format(id) # TODO improve by implementing exception handling
-
     def update_description(self, id, new_description):
         for task in self.tasks: 
             if task.id == id:
